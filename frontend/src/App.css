@@ -1,0 +1,139 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar .brand {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.navbar .user-info {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.navbar button {
+  margin-top: 0;
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.navbar button:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form-card {
+  max-width: 380px;
+  margin: 40px auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.pending { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
+.badge.approved { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+.badge.rejected { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pass-card {
+  width: 300px;
+  margin: 20px auto 0;
+  text-align: center;
+  background: #fff;
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.pass-card img {
+  width: 220px;
+  height: 220px;
+}
+
+.message {
+  margin-top: 12px;
+  color: var(--accent);
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 10px;
+  font-size: 14px;
+}
