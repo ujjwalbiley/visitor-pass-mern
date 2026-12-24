@@ -63,7 +63,18 @@ Open http://localhost:3000
 
 Screenshots `screenshots/` folder mein hain:
 
-![Login](screenshots/login.png)
-![Appointments](screenshots/appointments.png)
-![Scanner](screenshots/scanner.png)
-![Dashboard](screenshots/dashboard.png)
+
+![Login]
+![alt text](Photos/Login.png)
+
+![alt text](Photos/Appointment.png)
+![Appointments]
+
+![alt text](Photos/IssuePass.png)
+![IssuePass]
+
+![alt text](<Photos/Checked InOut.png>)
+![Scanner]
+
+![alt text](Photos/Dashboard.png)
+![Dashboard]
