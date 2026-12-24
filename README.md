@@ -3,6 +3,7 @@
 Digital visitor management system: visitor pre-registration, employee approval, QR-code passes, check-in/check-out logs, and an admin dashboard.
 
 ## Features
+
 - JWT auth with role-based access (Admin, Security, Employee, Visitor)
 - Visitor registration and pre-registration
 - Employee invite, approve/reject
@@ -11,37 +12,58 @@ Digital visitor management system: visitor pre-registration, employee approval, 
 - Dashboard: stats, search, filters, CSV export
 
 ## Tech Stack
-- Frontend: React, React Router
-- Backend: Node.js, Express, Mongoose
-- Database: MongoDB Atlas
-- Auth: JWT, bcryptjs
-- Others: qrcode, nodemailer
+
+- **Frontend:** React, React Router
+- **Backend:** Node.js, Express, Mongoose
+- **Database:** MongoDB Atlas
+- **Auth:** JWT, bcryptjs
+- **Others:** qrcode, nodemailer
 
 ## Setup
 
-### Backend
+### 1. Backend
+
+```bash
 cd backend
 npm install
-# backend/.env banayein:
-# PORT=4000
-# MONGO_URI=your_mongodb_connection_string
-# JWT_SECRET=your_secret
+```
+
+Create `backend/.env`:
+
+```env
+PORT=4000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret
+```
+
+```bash
 npm run seed
 npm run dev
+```
 
-### Frontend
+### 2. Frontend
+
+```bash
 cd frontend
 npm install
 npm start
+```
 
 Open http://localhost:3000
 
 ## Demo Logins
-| Role | Email | Password |
-|---|---|---|
-| Admin | admin@demo.com | admin123 |
-| Security | security@demo.com | security123 |
-| Employee | employee@demo.com | employee123 |
+
+| Role     | Email                | Password      |
+|----------|----------------------|---------------|
+| Admin    | admin@demo.com       | admin123      |
+| Security | security@demo.com    | security123   |
+| Employee | employee@demo.com    | employee123   |
 
 ## Screenshots
-(screenshots/ folder mein images daal kar yahan link karein)
+
+Screenshots `screenshots/` folder mein hain:
+
+![Login](screenshots/login.png)
+![Appointments](screenshots/appointments.png)
+![Scanner](screenshots/scanner.png)
+![Dashboard](screenshots/dashboard.png)
