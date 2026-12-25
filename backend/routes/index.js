@@ -9,8 +9,8 @@ const reportC = require('../controllers/reportController')
 // Auth & users
 router.post('/auth/register', authC.register)
 router.post('/auth/login', authC.login)
-router.post('/users', auth, authorize('admin'), authC.createStaff)
 router.get('/users/hosts', auth, authC.hosts)
+router.post('/users', auth, authorize('admin'), authC.createStaff)
 
 // Appointments
 router.post('/appointments', auth, apptC.create)
@@ -19,6 +19,7 @@ router.patch('/appointments/:id/decision', auth, authorize('employee', 'admin'),
 
 // Passes
 router.post('/passes/issue/:appointmentId', auth, authorize('security', 'admin'), passC.issue)
+router.get('/passes/appointment/:appointmentId/badge.pdf', auth, passC.badge)
 router.get('/passes/appointment/:appointmentId', auth, passC.getByAppointment)
 router.patch('/passes/:id/revoke', auth, authorize('security', 'admin'), passC.revoke)
 
