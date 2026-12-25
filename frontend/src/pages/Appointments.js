@@ -18,7 +18,7 @@ const Appointments = () => {
   const [items, setItems] = useState([])
   const [hosts, setHosts] = useState([])
   const [form, setForm] = useState(emptyForm)
-  const [fileKey, setFileKey] = useState(0) // file input reset ke liye
+  const [fileKey, setFileKey] = useState(0)
   const [pass, setPass] = useState(null)
   const [msg, setMsg] = useState('')
 
@@ -29,8 +29,8 @@ const Appointments = () => {
   const load = async () => {
     try {
       const data = await api('/appointments')
-      // Visitor name ya visitor data na ho to ye row skip karein
-      setItems(data.filter((a) => a.visitor))
+      // Visitor data na ho to row skip karein
+      setItems(Array.isArray(data) ? data.filter((a) => a.visitor) : [])
     } catch (err) {
       setMsg(err.message)
     }
@@ -178,7 +178,7 @@ const Appointments = () => {
           <tbody>
             {items.length === 0 && (
               <tr>
-                <td colSpan='6' style={{ color: 'var(--muted)' }}>No appointments yet</td>
+                <td colSpan={6} style={{ color: 'var(--muted)' }}>No appointments yet</td>
               </tr>
             )}
             {items.map((a) => (
@@ -189,21 +189,23 @@ const Appointments = () => {
                 <td>{a.purpose || '—'}</td>
                 <td><span className={`badge ${a.status}`}>{a.status}</span></td>
                 <td>
-                  {canDecide && a.status === 'pending' && (
-                    <>
-                      <button onClick={() => decide(a._id, 'approved')}>Approve</button>
-                      <button onClick={() => decide(a._id, 'rejected')}>Reject</button>
-                    </>
-                  )}
-                  {canIssue && a.status === 'approved' && (
-                    <button onClick={() => issue(a._id)}>Issue Pass</button>
-                  )}
-                  {a.status === 'approved' && (
-                    <>
-                      <button onClick={() => viewPass(a._id)}>View Pass</button>
-                      <button onClick={() => downloadBadge(a._id)}>Badge PDF</button>
-                    </>
-                  )}
+                  <div className='actions'>
+                    {canDecide && a.status === 'pending' && (
+                      <>
+                        <button onClick={() => decide(a._id, 'approved')}>Approve</button>
+                        <button onClick={() => decide(a._id, 'rejected')}>Reject</button>
+                      </>
+                    )}
+                    {canIssue && a.status === 'approved' && (
+                      <button onClick={() => issue(a._id)}>Issue Pass</button>
+                    )}
+                    {a.status === 'approved' && (
+                      <>
+                        <button onClick={() => viewPass(a._id)}>View Pass</button>
+                        <button onClick={() => downloadBadge(a._id)}>Badge PDF</button>
+                      </>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}

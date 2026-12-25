@@ -1,3 +1,4 @@
+/* ---------- Navbar ---------- */
 .navbar {
   display: flex;
   align-items: center;
@@ -35,6 +36,7 @@
   color: #fff;
 }
 
+/* ---------- Layout ---------- */
 .page {
   max-width: 1100px;
   margin: 0 auto;
@@ -48,11 +50,6 @@
   padding: 20px;
   backdrop-filter: blur(8px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-.form-card {
-  max-width: 380px;
-  margin: 40px auto;
 }
 
 .stats {
@@ -75,18 +72,21 @@
   letter-spacing: 0.5px;
 }
 
+/* ---------- Status badges ---------- */
 .badge {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .badge.pending { background: rgba(245, 158, 11, 0.15); color: var(--warn); }
 .badge.approved { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
 .badge.rejected { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
+/* ---------- Table ---------- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -98,6 +98,7 @@ th, td {
   text-align: left;
   border-bottom: 1px solid var(--border);
   font-size: 14px;
+  vertical-align: middle;
 }
 
 th {
@@ -112,6 +113,23 @@ tr:hover td {
   background: rgba(255, 255, 255, 0.03);
 }
 
+/* Table ke action buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+td button {
+  margin: 0;
+  padding: 7px 12px;
+  font-size: 13px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+
+/* ---------- Pass card ---------- */
 .pass-card {
   width: 300px;
   margin: 20px auto 0;
@@ -127,6 +145,7 @@ tr:hover td {
   height: 220px;
 }
 
+/* ---------- Messages ---------- */
 .message {
   margin-top: 12px;
   color: var(--accent);
@@ -138,44 +157,7 @@ tr:hover td {
   font-size: 14px;
 }
 
-.auth-wrapper {
-  min-height: calc(100vh - 100px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.auth-card {
-  width: 100%;
-  max-width: 380px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 28px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-}
-
-.auth-card h3 {
-  text-align: center;
-  margin-bottom: 18px;
-  font-size: 22px;
-}
-
-.auth-card p {
-  margin-top: 14px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.auth-card button {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px;
-}
-
+/* ---------- Auth pages (Login / Register) ---------- */
 .auth-page {
   position: relative;
   min-height: calc(100vh - 100px);
