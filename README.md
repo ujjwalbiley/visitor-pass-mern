@@ -78,3 +78,6 @@ Screenshots `screenshots/` folder mein hain:
 
 ![alt text](Photos/Dashboard.png)
 ![Dashboard]
+
+## Demo Video
+[Watch the demo](https://youtu.be/JdvwqTHYJ9Y)
