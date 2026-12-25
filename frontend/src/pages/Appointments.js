@@ -25,11 +25,11 @@ const Appointments = () => {
   const canInvite = ['visitor', 'employee'].includes(user.role)
   const canDecide = ['employee', 'admin'].includes(user.role)
   const canIssue = ['security', 'admin'].includes(user.role)
+  const canScan = ['security', 'admin'].includes(user.role)
 
   const load = async () => {
     try {
       const data = await api('/appointments')
-      // Visitor data na ho to row skip karein
       setItems(Array.isArray(data) ? data.filter((a) => a.visitor) : [])
     } catch (err) {
       setMsg(err.message)
@@ -90,9 +90,25 @@ const Appointments = () => {
   const viewPass = async (id) => {
     try {
       setPass(await api(`/passes/appointment/${id}`))
+      setMsg('')
     } catch (err) {
       setMsg(err.message)
     }
+  }
+
+  const copyToken = async () => {
+    if (!pass?.token) return
+    try {
+      await navigator.clipboard.writeText(pass.token)
+      setMsg('Token copy ho gaya. Scanner page par paste karein.')
+    } catch {
+      setMsg(`Token: ${pass.token}`)
+    }
+  }
+
+  const goScan = () => {
+    // Token ko URL par bhejte hain, Scanner page use auto-verify karega
+    window.location.href = `/scanner?token=${pass.token}`
   }
 
   const downloadBadge = async (id) => {
@@ -152,8 +168,7 @@ const Appointments = () => {
           </label>
           <input key={fileKey} type='file' accept='image/png,image/jpeg' onChange={handlePhoto} />
           {form.photo && (
-            <img src={form.photo} alt='preview' width='80'
-              style={{ borderRadius: 8, marginTop: 6 }} />
+            <img src={form.photo} alt='preview' width='80' style={{ borderRadius: 8, marginTop: 6 }} />
           )}
 
           <button type='submit'>Submit</button>
@@ -219,6 +234,13 @@ const Appointments = () => {
           <img src={pass.qr} alt='QR code' />
           <p>Valid: {new Date(pass.validFrom).toLocaleDateString()}</p>
           <p>Status: {pass.status}</p>
+          <p style={{ fontSize: 11, wordBreak: 'break-all', color: '#475569' }}>
+            Token: {pass.token}
+          </p>
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button onClick={copyToken}>Copy Token</button>
+            {canScan && <button onClick={goScan}>Scan this pass</button>}
+          </div>
         </div>
       )}
     </div>
