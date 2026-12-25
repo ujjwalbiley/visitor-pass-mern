@@ -16,6 +16,7 @@ router.post('/users', auth, authorize('admin'), authC.createStaff)
 router.post('/appointments', auth, apptC.create)
 router.get('/appointments', auth, apptC.list)
 router.patch('/appointments/:id/decision', auth, authorize('employee', 'admin'), apptC.decide)
+router.delete('/appointments/:id', auth, authorize('admin'), apptC.remove)
 
 // Passes
 router.post('/passes/issue/:appointmentId', auth, authorize('security', 'admin'), passC.issue)

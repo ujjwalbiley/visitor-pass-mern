@@ -26,6 +26,7 @@ const Appointments = () => {
   const canDecide = ['employee', 'admin'].includes(user.role)
   const canIssue = ['security', 'admin'].includes(user.role)
   const canScan = ['security', 'admin'].includes(user.role)
+  const canDelete = user.role === 'admin'
 
   const load = async () => {
     try {
@@ -78,6 +79,18 @@ const Appointments = () => {
     }
   }
 
+  const remove = async (id) => {
+    if (!window.confirm('Is appointment ko visitor, pass aur logs ke saath delete karna hai?')) return
+    try {
+      await api(`/appointments/${id}`, { method: 'DELETE' })
+      if (pass && pass.appointment === id) setPass(null)
+      setMsg('Appointment deleted')
+      load()
+    } catch (err) {
+      setMsg(err.message)
+    }
+  }
+
   const issue = async (id) => {
     try {
       setPass(await api(`/passes/issue/${id}`, { method: 'POST' }))
@@ -107,7 +120,6 @@ const Appointments = () => {
   }
 
   const goScan = () => {
-    // Token ko URL par bhejte hain, Scanner page use auto-verify karega
     window.location.href = `/scanner?token=${pass.token}`
   }
 
@@ -219,6 +231,10 @@ const Appointments = () => {
                         <button onClick={() => viewPass(a._id)}>View Pass</button>
                         <button onClick={() => downloadBadge(a._id)}>Badge PDF</button>
                       </>
+                    )}
+                    {canDelete && (
+                      <button onClick={() => remove(a._id)}
+                        style={{ background: 'var(--danger)' }}>Delete</button>
                     )}
                   </div>
                 </td>
